@@ -1,17 +1,242 @@
 ---
+// ----------------------------------------------------------------
+// Deploypoda - The Global Thought Broadcast Infrastructure
+// ----------------------------------------------------------------
 
+import '../styles/global.css';
+import '@fontsource/space-grotesk/300.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/700.css';
+
+// 核心字典：采用宏大叙事文案
+const content = {
+  en: {
+    heroTitle: "One Thought. Every Language. Zero Friction.",
+    heroSub: "Deploypoda is the premier infrastructure for polyglot thought broadcasting. We don't just translate; we synchronize your intellectual garden across the global cognitive web.",
+    getStarted: "INITIATE BROADCAST",
+    techSpec: "PROTOCOL ARCHITECTURE",
+    archTitle: "The Intelligence Ledger",
+    archSub: "A multi-legged autonomous system for planetary-scale content.",
+    feat1Title: "Semantic Integrity",
+    feat1Desc: "Our Hash-Driven Cache ensures your core intent remains immutable while adapting to cultural nuances.",
+    feat2Title: "Universal AST Interceptor",
+    feat2Desc: "Decoupling thoughts from platforms. Deploy to any node on the edge with perfect structural fidelity.",
+    feat3Title: "Autonomous Garbage Collection",
+    feat3Desc: "Maintaining a lean digital presence by purging obsolete echoes of past iterations.",
+    scenariosTitle: "Broadcast Modalities",
+    ctaTitle: "EXPAND YOUR COGNITIVE BORDER.",
+    githubBtn: "CONTRIBUTE TO THE PROTOCOL"
+  },
+  zh: {
+    heroTitle: "一念而发，万语而应，无感同频。",
+    heroSub: "Deploypoda 是多语种思想广播的首要基础设施。我们不只是翻译，我们是在全球认知网络中同步你的思想园林。",
+    getStarted: "开启全球广播",
+    techSpec: "协议架构方案",
+    archTitle: "智能分发账本",
+    archSub: "为行星级内容规模设计的“多足型”自治系统。",
+    feat1Title: "语义一致性堡垒",
+    feat1Desc: "Hash 驱动缓存确保你的核心意图在适应不同文化语境时，依然保持不可篡改的特质。",
+    feat2Title: "万能 AST 拦截器",
+    feat2Desc: "将思想与平台解耦。以完美的结构保真度，将内容部署到全球边缘网络的任何节点。",
+    feat3Title: "自治化冗余清理",
+    feat3Desc: "通过自动清理旧版本的过时残响，保持数字生命在网络中极致轻盈的姿态。",
+    scenariosTitle: "思想传播模态",
+    ctaTitle: "打破认知的边界。",
+    githubBtn: "加入底层协议建设"
+  },
+  jp: {
+    heroTitle: "一思、万語、無摩擦。",
+    heroSub: "Deploypoda は、多言語思考放送のためのプレミア・インフラです。翻訳を超え、あなたの知的庭園をグローバルな認知ネットワークへ同期させます。",
+    getStarted: "放送を開始する",
+    techSpec: "プロトコルアーキテクチャ",
+    archTitle: "インテリジェンス・レジャー",
+    archSub: "惑星規模のコンテンツのための多足型自律システム。",
+    feat1Title: "セマンティック・インテグリティ",
+    feat1Desc: "ハッシュ駆動キャッシュにより、文化的なニュアンスに適応しながらも、核心的な意図を不変に保ちます。",
+    feat2Title: "ユニバーサル AST インターセプター",
+    feat2Desc: "思考をプラットフォームから分離。構造的な忠実さを保ちながら、エッジのあらゆるノードへデプロイ。",
+    feat3Title: "自律型ガベージコレクション",
+    feat3Desc: "過去の反響を浄化し、デジタル上の存在感を常に洗練された状態に維持します。",
+    scenariosTitle: "放送モダリティ",
+    ctaTitle: "認知の国境を越えろ。",
+    githubBtn: "プロトコルに参加"
+  }
+};
+
+const modes = {
+  en: ["Autonomous Monorepo", "Sidecar Relay", "Cloud Nexus Matrix", "Edge Homelab Node", "Headless Thought API"],
+  zh: ["自治化单仓架构", "边车中继模式", "云端枢纽矩阵", "边缘私有节点", "无头思想接口"],
+  jp: ["自律型モノリポ", "サイドカー・リレー", "クラウド・ネクサス", "エッジ・ホームラボ", "ヘッドレス思考 API"]
+};
 ---
 
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<!-- 1. 字符集：绝对首位 -->
+	    <meta charset="utf-8" />
+	    
+	    <!-- 2. 渲染与适配 -->
+	    <meta name="viewport" content="width=device-width" />
+	    <meta name="generator" content={Astro.generator} />
+	    
+	    <!-- 3. 标题：决定用户第一印象 -->
+	    <title>Deploypoda | Polyglot Garden Infrastructure</title>
+	    
+	    <!-- 4. 标准 SEO 元数据 -->
+	    <meta name="description" content="The autonomous polyglot garden infrastructure for Obsidian geeks. Write locally, bloom globally." />
+	    <link rel="canonical" href="https://deploypoda.com" />
+
+	    <!-- 5. 社交媒体协议 (Open Graph / Twitter) -->
+	    <meta property="og:type" content="website" />
+	    <meta property="og:url" content="https://deploypoda.com" />
+	    <meta property="og:title" content="Deploypoda | Polyglot Garden Infrastructure" />
+	    <meta property="og:description" content="Autonomous i18n engine for digital gardens. Powered by Illacme Plenipes." />
+	    <meta property="og:image" content="/og-image.png" />
+	    
+	    <meta name="twitter:card" content="summary_large_image" />
+	    <meta name="twitter:title" content="Deploypoda" />
+	    <meta name="twitter:image" content="/og-image.png" />
+
+	    <!-- 6. 图标 -->
+	    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+	    <!-- 7. 脚本 (如果有的话) -->
+	    <!-- <script is:inline src="/some-script.js" defer></script> -->
 	</head>
-	<body>
-		<h1>Astro</h1>
+
+	<body class="bg-[#030303] text-zinc-500 font-sans selection:bg-emerald-400 selection:text-black">
+		
+		<!-- [Navigation] -->
+		<nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-black/40 backdrop-blur-2xl">
+			<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+				<div class="flex items-center gap-4">
+					<div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg shadow-[0_0_30px_rgba(16,185,129,0.4)] flex items-center justify-center">
+						<svg class="w-7 h-7 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+					</div>
+					<span class="font-display font-black text-white text-2xl tracking-[0.1em] uppercase">Deploypoda</span>
+				</div>
+
+				<div class="flex items-center gap-8">
+					<select id="langSelect" class="bg-transparent text-emerald-500 text-[10px] font-black uppercase tracking-widest outline-none border-none cursor-pointer">
+						<option value="en">Global / EN</option>
+						<option value="zh">Regional / ZH</option>
+						<option value="jp">Regional / JP</option>
+					</select>
+					<a href="https://github.com/deploypoda" target="_blank" class="hidden md:block text-[10px] font-black text-white tracking-[0.2em] border-l border-white/20 pl-8">DECENTRALIZED SOURCE</a>
+				</div>
+			</div>
+		</nav>
+
+		<main>
+			<!-- Hero: 宏大叙事感视觉 -->
+			<section class="relative pt-64 pb-48 px-6 overflow-hidden">
+				<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+				<div class="max-w-7xl mx-auto text-center relative z-10">
+					<div class="inline-block mb-12 py-2 px-6 border border-emerald-500/30 bg-emerald-500/5 rounded-full overflow-hidden">
+						<span class="text-emerald-400 text-[10px] font-black tracking-[0.5em] uppercase animate-pulse">Establishing Connection...</span>
+					</div>
+					<h1 class="text-6xl md:text-[10rem] font-display font-black text-white mb-12 tracking-tighter leading-none" data-i18n="heroTitle">
+						{content.en.heroTitle}
+					</h1>
+					<p class="max-w-4xl mx-auto text-xl md:text-2xl text-zinc-400 font-light leading-relaxed mb-20" data-i18n="heroSub">
+						{content.en.heroSub}
+					</p>
+					<div class="flex flex-col sm:flex-row gap-6 justify-center">
+						<a href="#" class="px-16 py-6 bg-emerald-500 text-black font-black text-lg tracking-widest hover:bg-white transition-colors duration-500" data-i18n="getStarted">{content.en.getStarted}</a>
+						<a href="#" class="px-16 py-6 bg-transparent text-white border border-white/20 font-black text-lg tracking-widest hover:bg-white/5 transition-colors" data-i18n="techSpec">{content.en.techSpec}</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Architecture -->
+			<section id="features" class="py-40 px-6 bg-[#050505]">
+				<div class="max-w-7xl mx-auto">
+					<h2 class="text-[10px] font-black text-emerald-500 tracking-[0.8em] uppercase mb-20 text-center" data-i18n="archTitle">{content.en.archTitle}</h2>
+					<div class="grid md:grid-cols-3 gap-1px bg-white/5 border border-white/5">
+						<div class="p-16 bg-[#050505] hover:bg-zinc-900/50 transition-colors group">
+							<h3 class="text-2xl font-display font-bold text-white mb-6 uppercase tracking-widest" data-i18n="feat1Title">{content.en.feat1Title}</h3>
+							<p class="leading-relaxed" data-i18n="feat1Desc">{content.en.feat1Desc}</p>
+						</div>
+						<div class="p-16 bg-[#050505] hover:bg-zinc-900/50 transition-colors">
+							<h3 class="text-2xl font-display font-bold text-white mb-6 uppercase tracking-widest" data-i18n="feat2Title">{content.en.feat2Title}</h3>
+							<p class="leading-relaxed" data-i18n="feat2Desc">{content.en.feat2Desc}</p>
+						</div>
+						<div class="p-16 bg-[#050505] hover:bg-zinc-900/50 transition-colors">
+							<h3 class="text-2xl font-display font-bold text-white mb-6 uppercase tracking-widest" data-i18n="feat3Title">{content.en.feat3Title}</h3>
+							<p class="leading-relaxed" data-i18n="feat3Desc">{content.en.feat3Desc}</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Modalities -->
+			<section id="scenarios" class="py-40 px-6">
+				<div class="max-w-7xl mx-auto">
+					<h2 class="text-4xl md:text-6xl font-display font-black text-white mb-24 italic tracking-tighter" data-i18n="scenariosTitle">{content.en.scenariosTitle}</h2>
+					<div id="modeGrid" class="space-y-4">
+						<!-- JS 动态注入 -->
+					</div>
+				</div>
+			</section>
+
+			<!-- CTA -->
+			<section class="py-64 px-6 text-center bg-emerald-500">
+				<h2 class="text-6xl md:text-9xl font-display font-black text-black mb-16 tracking-tighter" data-i18n="ctaTitle">{content.en.ctaTitle}</h2>
+				<a href="https://github.com/deploypoda" class="inline-block border-4 border-black px-20 py-8 text-black font-black text-2xl hover:bg-black hover:text-emerald-500 transition-all duration-300" data-i18n="githubBtn">
+					{content.en.githubBtn}
+				</a>
+			</section>
+		</main>
+
+		<!-- Footer: 采用最新工业表达方式 -->
+		<footer class="py-24 px-6 bg-black border-t border-white/5">
+			<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
+				<div class="max-w-sm">
+					<p class="text-white font-black tracking-widest text-xs mb-4">DEPLOYPODA PROTOCOL</p>
+					<p class="text-[10px] leading-loose uppercase">
+						Designed for digital gardeners, thought leaders, and cognitive hackers. 
+						Built on the principle of information liquidity.
+					</p>
+				</div>
+				<div class="text-right">
+					<!-- 最新表达方式：包含组织、时间与许可 -->
+					<p class="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.3em]">
+						&copy; {new Date().getFullYear()} DEPLOYPODA LABS // ALL RIGHTS BROADCASTED<br/>
+						LICENSED UNDER MIT // POWERED BY ILLACME PLENIPES ENGINE
+					</p>
+				</div>
+			</div>
+		</footer>
+
+		<script is:inline define:vars={{ content, modes }}>
+			const select = document.getElementById('langSelect');
+			const modeGrid = document.getElementById('modeGrid');
+
+			function updateLanguage(lang) {
+				document.querySelectorAll('[data-i18n]').forEach(el => {
+					const key = el.getAttribute('data-i18n');
+					if (content[lang][key]) el.innerText = content[lang][key];
+				});
+
+				modeGrid.innerHTML = modes[lang].map((m, i) => `
+					<div class="group flex items-center justify-between p-10 border border-white/5 hover:border-emerald-500/50 transition-all cursor-crosshair">
+						<span class="text-zinc-700 font-mono text-xs">0${i+1} //</span>
+						<span class="text-2xl font-display font-bold text-white group-hover:text-emerald-400 uppercase tracking-widest">${m}</span>
+						<div class="w-12 h-[1px] bg-white/20 group-hover:w-24 group-hover:bg-emerald-500 transition-all"></div>
+					</div>
+				`).join('');
+
+				localStorage.setItem('poda-lang-pref', lang);
+			}
+
+			select.addEventListener('change', (e) => updateLanguage(e.target.value));
+			const saved = localStorage.getItem('poda-lang-pref') || 'en';
+			select.value = saved;
+			updateLanguage(saved);
+		</script>
 	</body>
 </html>

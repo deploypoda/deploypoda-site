@@ -1,0 +1,8 @@
+/* src/styles/global.css */
+@import "tailwindcss";
+
+/* 可以在这里添加自定义字体引用，确保 Tailwind 认识它们 */
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
